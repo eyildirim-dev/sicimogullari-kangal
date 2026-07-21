@@ -1,0 +1,1 @@
+- [Image optimization](image-optimization.md) — optimize multi-MB attached_assets photos with magick before importing; 5MB images cause both slow load and dropped/invisible images.

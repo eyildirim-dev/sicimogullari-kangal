@@ -1,0 +1,84 @@
+ERGÄNZUNG: Baue eine Zitate-Datenbank mit genau 30 Zitaten in die Hero-Sektion ein. 19 Zitate von berühmten Persönlichkeiten/Sprichwörtern + 11 Zitate von Ergün Yildirim selbst.
+
+=== DESIGN ===
+
+- Container: max-width 600px, zentriert, transparenter Hintergrund, 1px Gold-Rand
+- Text: kursiv, Gold, 14px, zentriert
+- Autor: 11px, weiß (bei Ergün: Gold), darunter
+- Wechsel: alle 8 Sekunden, Fade-Out/In (0.6s)
+- Anführungszeichen ❝ als Wasserzeichen (60px, opacity 0.08)
+
+=== 30 ZITATE ===
+
+const zitate = [
+  // === 19 ZITATE VON ANDEREN AUTOREN ===
+  { text: "Die Treue eines Hundes ist ein kostbares Geschenk, das man nicht kaufen kann.", autor: "Konrad Lorenz" },
+  { text: "Der Hund ist das einzige Wesen auf Erden, das dich mehr liebt als sich selbst.", autor: "Josh Billings" },
+  { text: "Ein Leben ohne Hund ist möglich, aber sinnlos.", autor: "Heinz Rühmann" },
+  { text: "Hunde sind keine unser ganzes Leben, aber sie machen unser Leben ganz.", autor: "Roger Caras" },
+  { text: "Die Größe eines Volkes zeigt sich im Umgang mit seinen Tieren.", autor: "Mahatma Gandhi" },
+  { text: "Man sieht nur mit dem Herzen gut – das Wesentliche ist für die Augen unsichtbar.", autor: "Antoine de Saint-Exupéry" },
+  { text: "Der Hund ist das Einzige, wofür man Geld ausgeben kann, um reicher zu werden.", autor: "Mark Twain" },
+  { text: "Gelassenheit ist der Adel der Seele.", autor: "Friedrich Schiller" },
+  { text: "Qualität ist, wenn der Kunde zurückkommt – nicht die Ware.", autor: "Helmut Schmidt" },
+  { text: "Was du liebst, lass frei. Kommt es zurück, gehört es dir für immer.", autor: "Konfuzius" },
+  { text: "Wer Tiere liebt, liebt auch den Menschen.", autor: "Johann Wolfgang von Goethe" },
+  { text: "Die Natur muss gefühlt werden.", autor: "Alexander von Humboldt" },
+  { text: "In der Ruhe liegt die Kraft.", autor: "Sivas Sprichwort" },
+  { text: "Hinter jedem großen Hirten steht ein noch größerer Hund.", autor: "Anatolische Hirtenweisheit" },
+  { text: "Kein Wolf zu nah, keine Herde verloren – das ist die Ehre des Hirtenhundes.", autor: "Anatolisches Hirtenwort" },
+  { text: "Der beste Wächter ist der, den man nicht hört, aber der immer da ist.", autor: "Türkische Weisheit" },
+  { text: "In den Hochebenen von Sivas beginnt die Legende.", autor: "Türkische Volksweisheit" },
+  { text: "Wahre Stärke zeigt sich in Sanftmut.", autor: "Anatolisches Sprichwort" },
+  { text: "Ein treuer Hund kennt nur eine Richtung – nach vorn, an deiner Seite.", autor: "Hirtenweisheit aus Anatolien" },
+
+  // === 11 ZITATE VON ERGÜN YILDIRIM ===
+  { text: "Ein Kangal schützt nicht, weil er muss – sondern weil er will.", autor: "Ergün Yildirim" },
+  { text: "Wer einmal einen Kangal an seiner Seite hatte, weiß, was wahre Treue bedeutet.", autor: "Ergün Yildirim" },
+  { text: "Ein Kangal ist Anatolien auf vier Pfoten.", autor: "Ergün Yildirim" },
+  { text: "Die beste Erziehung ist Liebe – der Kangal spiegelt sie zurück.", autor: "Ergün Yildirim" },
+  { text: "Ein Kangal macht ein Haus erst zum Zuhause, eine Familie erst vollkommen.", autor: "Ergün Yildirim" },
+  { text: "In den Augen deines Kangals siehst du, wie sehr du geliebt wirst.", autor: "Ergün Yildirim" },
+  { text: "Der Kangal redet nicht – er handelt. Das macht ihn so besonders.", autor: "Ergün Yildirim" },
+  { text: "Siçimogullari – wo Kangals noch Kangals sein dürfen.", autor: "Ergün Yildirim" },
+  { text: "Ein Kangal gibt sein Herz nur einmal – aber für immer.", autor: "Ergün Yildirim" },
+  { text: "Jeder Kangal aus meiner Zucht trägt ein Stück meiner Seele in sich.", autor: "Ergün Yildirim" },
+  { text: "Treue, Schutz, Liebe – das ist kein Training, das ist sein Charakter.", autor: "Ergün Yildirim" }
+];
+
+// Zufälliger Start, Wechsel alle 8 Sekunden
+// Fade-Out → Text tauschen → Fade-In
+
+=== AUTOREN-LISTE (19) ===
+
+1. Konrad Lorenz (Nobelpreisträger, Verhaltensforscher)
+2. Josh Billings (US-Humorist)
+3. Heinz Rühmann (Schauspieler)
+4. Roger Caras (Tierschützer)
+5. Mahatma Gandhi (Freiheitskämpfer)
+6. Antoine de Saint-Exupéry (Autor)
+7. Mark Twain (Schriftsteller)
+8. Friedrich Schiller (Dichter)
+9. Helmut Schmidt (Altbundeskanzler)
+10. Konfuzius (Philosoph)
+11. Goethe (Dichter)
+12. Alexander von Humboldt (Naturforscher)
+13. Sivas Sprichwort
+14. Anatolische Hirtenweisheit
+15. Anatolisches Hirtenwort
+16. Türkische Weisheit
+17. Türkische Volksweisheit
+18. Anatolisches Sprichwort
+19. Hirtenweisheit aus Anatolien
+
+=== ERGÜN YILDIRIM (11) ===
+
+20.-30. Ergün Yildirim
+
+=== HTML (EINFÜGEN UNTER ERGÜN-STEMPEL IN HERO) ===
+
+<div class="zitat-container">
+  <span class="zitat-icon">❝</span>
+  <p class="zitat-text" id="zitat-text"></p>
+  <span class="zitat-autor" id="zitat-autor"></span>
+</div>

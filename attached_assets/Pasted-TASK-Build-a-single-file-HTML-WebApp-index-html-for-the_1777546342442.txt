@@ -1,0 +1,155 @@
+TASK: Build a single-file HTML WebApp (index.html) for the Kangal dog breeder "Sicimogullari Kangal (FCI)" by Ergün Yildirim. NO frameworks. Pure HTML5, CSS3, Vanilla JS ES6+. German language. Single-page, multi-section, smooth-scroll.
+
+=== CRITICAL DESIGN RULES ===
+
+1. Ergün Yildirim's PROFILE PHOTO must NEVER be a background image. It must be displayed as a distinct round/oval profile card with gold border, maximum 200px, positioned inside its own content section.
+2. BACKGROUND images must be LANDSCAPES and KANGAL DOGS only – mountains, anatolian plains, nature. NO HUMAN FACES in backgrounds.
+3. The HERO section background MUST be EPIC: massive anatolian mountains with a majestic Kangal dog silhouette or standing proudly. Golden hour lighting. Deep, cinematic, breathtaking.
+4. All Kangal photos used are REAL photos from the breeder – use placeholder URLs that can be replaced.
+
+=== DESIGN SYSTEM ===
+
+:root {
+  --bg-deep: #0a0a0a;
+  --bg-section: #0d0d0d;
+  --gold: #c9a96e;
+  --gold-light: #d4af37;
+  --gold-glow: #b8943a;
+  --gold-bright: #e8c547;
+  --text-light: #e8e8e8;
+  --text-muted: #a0a0a0;
+  --font-display: 'Cinzel', serif;
+  --font-body: 'Inter', sans-serif;
+  --glass: rgba(10, 10, 10, 0.75);
+  --glass-border: rgba(201, 169, 110, 0.3);
+  --transition: all 0.5s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+Google Fonts: Inter (300,400,600,700) + Cinzel (400,600,700,900)
+
+=== TECHNICAL ARCHITECTURE ===
+
+1. CSS-only parallax layers (perspective: 10px; transform: translateZ())
+2. CSS @keyframes: slowZoom (30s infinite alternate), floatParticles, pulseGold (2s infinite), fadeInUp
+3. Intersection Observer for scroll-triggered animations
+4. Glassmorphism navigation (backdrop-filter: blur(30px); -webkit-backdrop-filter: blur(30px))
+5. CSS-only gold particle system in hero (multiple radial-gradients animated)
+6. Responsive breakpoints: 480px, 768px, 1024px, 1440px
+7. prefers-reduced-motion: respect user settings
+8. Lazy loading on all images
+
+=== CONTENT (VERBATIM GERMAN TEXT) ===
+
+Breeder: Ergün Yildirim
+Kennel: Sicimogullari Kangal (FCI)
+Location: Waghäusel-Kirrlach, Baden-Württemberg, Germany
+VDH: Eingetragener Züchter im VDH für "Anatolischer Hirtenhund"
+
+Welcome text:
+"Herzlich Willkommen – ich freue mich über Ihr Interesse an dieser faszinierenden Hunderasse!"
+"Als verantwortungsbewusster Züchter lege ich Wert auf eine artgerechte und liebevolle Haltung."
+"Von der Beratung bis hin zur Tiervermittlung stehe ich Ihnen gerne zur Verfügung."
+"– Ihr Ergün Yildirim"
+
+Wurfplanung CTA:
+"Wir befinden uns kurz vor der nächsten Wurfplanung."
+"Jetzt informieren & Kontakt aufnehmen"
+
+Über Ergün (from current site):
+- Kangal ist seit seiner Kindheit seine absolute Leidenschaft
+- Wohnt mit Familie und Kangals in Waghäusel-Kirrlach
+- Kangal-Eigenschaften: Charme, Beschützer-Talent, Sanftheit, ruhendes Wesen, Anhänglichkeit, Empathiefähigkeit, Anpassungsfähigkeit, Verträglichkeit
+- Tägliche Spaziergänge, reichlich Platz, viel Liebe
+- Artgerechte Ernährung, regelmäßig geimpft, entwurmt, tierärztlich untersucht
+- Nimmt an Veranstaltungen teil, hat Auszeichnungen erhalten
+- Einer von wenigen VDH-eingetragenen Züchtern für Anatolischen Hirtenhund in Deutschland
+
+=== SECTION STRUCTURE (11 Sections, each min-height 100vh) ===
+
+0. STICKY HEADER (glassmorphism, gold logo text "Sicimogullari Kangal", nav links, hamburger mobile)
+1. HERO (EPIC):
+   - Full viewport, overflow hidden
+   - Background: EPIC anatolian mountain panorama + Kangal silhouette (use dramatic Unsplash URL)
+   - CSS slow-zoom animation on background
+   - Gold floating particles (CSS-only, 20+ animated pseudo-elements)
+   - Central text: "Sicimogullari Kangal" massive (clamp(3rem, 8vw, 7rem)), gold gradient text
+   - Subtitle: "Anatolischer Hirtenhund · VDH-zertifiziert · Waghäusel-Kirrlach"
+   - CTA: "Zur Wurfplanung ↓" gold button with pulse glow
+   - NO PROFILE PHOTO in hero
+
+2. WILLKOMMEN (Introduction):
+   - Dark background with subtle mountain silhouette
+   - Large gold text: "Herzlich Willkommen"
+   - Animated text reveal of welcome message
+   - Gold divider line with glow
+
+3. ÜBER ERGÜN YILDIRIM (Profile Section - THIS IS WHERE PROFILE PHOTO GOES):
+   - Two-column layout (desktop): left = profile card, right = text
+   - LEFT: Circular profile photo container (200px), triple gold border (3 concentric circles with different opacity), subtle rotation animation on hover, gold nameplate below "Ergün Yildirim · Züchter seit [XX] Jahren"
+   - RIGHT: His story, the Kangal traits as animated list items with gold icons
+   - Background: subtle dark gradient, NO competing imagery
+   - Profile photo placeholder: <!-- PROFILFOTO_ERGUEN: Ersetzen Sie src mit dem echten Foto -->
+
+4. MEINE HUNDE (Gallery):
+   - CSS Grid gallery (3 columns desktop, 2 tablet, 1 mobile)
+   - Image cards with gold border on hover, scale effect
+   - Each card: Kangal photo, name below in gold
+   - Placeholder images from Unsplash (kangal dogs) – clearly marked for replacement
+   - Lightbox on click (JS, simple modal)
+
+5. RASSESTANDARD:
+   - Dark background with noble Kangal silhouette
+   - Text about the breed standard
+   - Gold- accented typography
+
+6. ZUCHTZIELE:
+   - Animated timeline or value cards
+   - Gold icons (CSS shapes or Unicode)
+   - Vision text
+
+7. WELPENAUFZUCHT:
+   - Warm section about puppy raising
+   - Background: soft golden tones
+   - "Mutterhündin mit Welpen" image area (placeholder)
+
+8. WURFPLANUNG (Highlight CTA):
+   - MOST PROMINENT CTA on the page
+   - Large gold- bordered announcement card
+   - Pulsing gold glow box-shadow animation
+   - Text: "Wir befinden uns kurz vor der nächsten Wurfplanung"
+   - Big button: "Jetzt informieren & Kontakt aufnehmen"
+   - Subtle animated background particles
+
+9. AUSZEICHNUNGEN & ZERTIFIKATE:
+   - 3D flip cards showing certifications
+   - VDH logo/badge (CSS-drawn or emoji)
+   - Timeline of achievements
+
+10. KUNDENBEREICH (Client Area):
+    - Simple login form (username + password, client-side only)
+    - After login: hidden content area reveals (toggle display)
+    - Protected content: "Updates für Welpenkäufer", document download area, photo updates
+    - Default credentials for demo: user "kunde" pass "kangal2026"
+    - This is a DEMO – clearly labeled as such
+
+11. KONTAKT:
+    - Contact form (name, email, phone, message)
+    - Location: Waghäusel-Kirrlach
+    - Email + phone display
+    - WhatsApp button (green floating button)
+
+12. FOOTER:
+    - "© 2026 Sicimogullari Kangal (FCI) - Ergün Yildirim"
+    - "Eingetragener Züchter im VDH"
+    - Links: Datenschutzerklärung, Impressum, Kontakt
+    - "Designed with ❤️"
+
+=== KUNDENBEREICH JS LOGIC ===
+
+```javascript
+// Simple client-side auth
+const credentials = { 'kunde': 'kangal2026', 'welpe': 'sicimogullari2026' };
+// On form submit, check credentials
+// If valid, hide login form, show protected content
+// Store in sessionStorage
+// Logout button to clear

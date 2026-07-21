@@ -1,0 +1,386 @@
+TASK: Build a single-file HTML WebApp (index.html) for the Kangal dog breeder "Sicimogullari Kangal (FCI)" by Ergün Yildirim. NO frameworks. Pure HTML5, CSS3, Vanilla JS ES6+. German language. Single-page, multi-section, smooth-scroll.
+
+================================================================================
+🚨 KRITISCHE DESIGN-REGELN (UNBEDINGT EINHALTEN)
+================================================================================
+
+1. Ergüns PROFILFOTO NIE als Hintergrundbild – NUR als Profilkarten-Element.
+2. HINTERGRÜNDE: AUSSCHLIESSLICH Landschaften, Berge, Kangal-Hunde. KEINE MENSCHEN.
+3. HERO: EPISCH – anatolische Berge + Kangal-Silhouette, goldene Stunde, filmreif.
+4. TELEFONNUMMER: Prominent klickbar an MEHREREN Stellen.
+5. VDH-LOGO + FCI-LOGO + ERGÜN-STEMPEL prominent auf der Startseite.
+
+================================================================================
+📁 BEREITS HOCHGELADENE DATEIEN (in Replit vorhanden)
+================================================================================
+
+- vdh-logo.png → Das offizielle VDH-Logo
+- fci-logo.png → Das offizielle FCI-Logo
+- erguen-yildirim.jpg → Profilfoto von Ergün Yildirim
+
+Diese drei Dateien MÜSSEN in der Hero-Sektion eingebunden werden.
+
+================================================================================
+🎨 DESIGN SYSTEM (CSS VARIABLES)
+================================================================================
+
+:root {
+  --bg-deep: #0a0a0a;
+  --bg-section: #0d0d0d;
+  --gold: #c9a96e;
+  --gold-light: #d4af37;
+  --gold-glow: #b8943a;
+  --gold-bright: #e8c547;
+  --text-light: #e8e8e8;
+  --text-muted: #a0a0a0;
+  --font-display: 'Cinzel', serif;
+  --font-body: 'Inter', sans-serif;
+  --glass: rgba(10, 10, 10, 0.75);
+  --transition: all 0.5s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+Google Fonts: Inter (300,400,600,700) + Cinzel (400,600,700,900)
+
+================================================================================
+📝 INHALTE (WÖRTLICH DEUTSCH)
+================================================================================
+
+Züchter: Ergün Yildirim
+Zuchtstätte: Sicimogullari Kangal (FCI)
+Standort: Waghäusel-Kirrlach, Baden-Württemberg, Deutschland
+VDH: Eingetragener Züchter im VDH für "Anatolischer Hirtenhund"
+Erfahrung: 10+ Jahre Hundehaltung · 10+ Jahre Zuchterfahrung · 10+ Jahre Menschenkenntnis
+
+Willkommenstext:
+"Herzlich Willkommen – ich freue mich über Ihr Interesse an dieser faszinierenden Hunderasse!"
+"Als verantwortungsbewusster Züchter lege ich Wert auf eine artgerechte und liebevolle Haltung."
+"Von der Beratung bis hin zur Tiervermittlung stehe ich Ihnen gerne zur Verfügung."
+"– Ihr Ergün Yildirim"
+
+Wurfplanung:
+"Wir befinden uns kurz vor der nächsten Wurfplanung."
+
+Über Ergün:
+- Kangal seit Kindheit absolute Leidenschaft
+- Wohnt mit Familie und Kangals in Waghäusel-Kirrlach
+- Kangal-Eigenschaften: Charme, Beschützer, Sanftheit, Ruhe, Anhänglichkeit, Empathie, Anpassungsfähigkeit, Verträglichkeit
+- Tägliche Spaziergänge, viel Platz, viel Liebe
+- Artgerechte Ernährung, geimpft, entwurmt, tierärztlich betreut
+- Regelmäßige Veranstaltungsteilnahme, mehrere Auszeichnungen
+- Einer von wenigen VDH-Züchtern für Anatolischen Hirtenhund in Deutschland
+
+================================================================================
+🏗️ 15 SEKTIONEN
+================================================================================
+
+0. STICKY HEADER (Glassmorphism, Logo-Text, Nav-Links, 📞-Icon mobil)
+
+1. HERO (100vh) – DIE EPISCHE STARTSEITE:
+   
+   HINTERGRUND: Anatolische Berglandschaft + majestätischer Kangal bei goldener Stunde.
+   CSS slow-zoom (30s), goldene Schwebepartikel.
+   
+   INHALT (von oben nach unten):
+   
+   a) HAUPT-TITEL: "Sicimogullari Kangal" (riesig, Gold-Shimmer-Animation)
+   b) SUBTITLE: "Anatolischer Hirtenhund · Waghäusel-Kirrlach"
+   c) VDH + FCI LOGOS (beide nebeneinander, zentriert):
+      - VDH-Logo: <img src="vdh-logo.png" alt="VDH" class="hero-logo">
+      - FCI-Logo: <img src="fci-logo.png" alt="FCI" class="hero-logo">
+      - Beide Logos: max-height 90px, Abstand 20px, golden leuchtend bei Hover
+   d) ERGÜN-STEMPEL (GROSS, ZENTRAL, ECHTES FOTO):
+      ┌─────────────────────────────────────────┐
+      │  ╔══════════════════════════════════╗   │
+      │  ║  [erguen-yildirim.jpg – RUND]   ║   │
+      │  ║  ERGÜN YILDIRIM                 ║   │
+      │  ║  Züchter aus Leidenschaft       ║   │
+      │  ║  ⭐ 10+ JAHRE ⭐                ║   │
+      │  ║  Hundehaltung · Zucht · Mensch  ║   │
+      │  ║  VDH · FCI · Original Rasse     ║   │
+      │  ╚══════════════════════════════════╝   │
+      └─────────────────────────────────────────┘
+      
+      Design:
+      - Max-width 420px, zentriert
+      - Außen: 2px Gold-Rahmen, border-radius 12px
+      - Innen: 3px Gold-Rahmen, padding 25px
+      - Foto: rund, 100px, 3px Gold-Rand, overflow:hidden
+      - Name: Cinzel, 22px, Gold, fett, Letter-Spacing
+      - "Züchter aus Leidenschaft": 13px, Gold-Light, kursiv
+      - "10+ JAHRE": Cinzel, 32px, Gold-Shimmer-Animation, fett
+      - Darunter in 3 Zeilen:
+        "🐕 10+ Jahre Hundehaltung"
+        "🏆 10+ Jahre Zuchterfahrung"  
+        "🤝 10+ Jahre Menschenkenntnis"
+      - Unterste Zeile: "VDH · FCI · Original Anatolischer Hirtenhund"
+      - Animation: Schweben (translateY -3px/+3px, 4s infinite)
+      - Goldener Glow-Puls um den gesamten Stempel
+   
+   e) SIEGEL-LEISTE (unter dem Stempel):
+      6 runde Trust-Badges (70px):
+      - 🛡️ Herdenschutz
+      - 🇩🇪 Deutschland
+      - ❤️ Gesundheit
+      - 🏔️ Original Rasse
+      - ⭐ Zertifiziert
+      - 📋 Geprüft
+      Jedes: Gold-Rand, Hover-Effekt (hebt an + Glow), "10+ Jahre"-Badge pulsiert
+   
+   f) CTA-BUTTON: "Zur Wurfplanung ↓" (Gold-Pulse, 2s infinite)
+   
+   g) TELEFON: "📞 Direkt anrufen: [TELEFONNUMMER]" klickbar als tel:-Link
+
+2. WILLKOMMEN: Gold-Text, animierte Enthüllung, Gold-Trennlinie
+
+3. ÜBER ERGÜN YILDIRIM:
+   - Zweispaltig: Links Profilfoto (200px, rund, 3-fach Gold-Rahmen, gleiches erguen-yildirim.jpg)
+   - Rechts: Seine Geschichte + Kangal-Eigenschaften als animierte Liste
+   - Darunter: Breitbild von Ergün mit seinen Hunden (falls vorhanden)
+   - HINTERGRUND: KEINE GESICHTER, nur sanfte Bergsilhouette
+
+4. MEINE HUNDE: CSS-Grid-Galerie, Gold-Hover, Lightbox
+
+5. RASSESTANDARD: Kangal-Silhouette, Rasse-Text
+
+6. ZUCHTZIELE: Wertekarten mit Gold-Icons
+
+7. WELPENAUFZUCHT: Warm, Mutterhündin-mit-Welpen
+
+8. WURFPLANUNG (Highlight-CTA): Pulsierende Gold-Karte, großer Button
+
+9. KANGAL-TEST ("Bist du bereit für einen Kangal?"):
+   - 5 Fragen, Step-by-Step, Fortschrittsbalken
+   - Punkte: 10/5/0/-5 pro Antwort
+   - ERGEBNIS ≥25: "DU BIST BEREIT!" + mailto mit vorausgefüllter E-Mail
+   - ERGEBNIS 10-24: "NOCH NICHT GANZ" + Beratungs-Mail
+   - ERGEBNIS <10: "NICHT EMPFOHLEN" + Link zu Rassestandard
+   - Count-Up-Animation der Punkte
+
+10. AUSZEICHNUNGEN & ZERTIFIKATE: 3D-Flip-Karten, VDH/FCI-Badges
+
+11. KUNDENBEREICH:
+    - Login client-side: user="kunde" pass="kangal2026"
+    - Geschützter Bereich mit Welpen-Updates, Fotos, Downloads
+    - Logout
+
+12. KONTAKT:
+    - Formular (Name, E-Mail, Telefon, Nachricht)
+    - Standort Waghäusel-Kirrlach
+    - E-Mail + Telefon prominent
+    - WhatsApp-Floating-Button (grün, fixed, Puls)
+
+13. IMPRESSUM (vollständig):
+    - Angaben gemäß § 5 TMG
+    - Alle Daten als [PLATZHALTER] markiert
+
+14. DATENSCHUTZERKLÄRUNG (vollständig):
+    - Alle DSGVO-Pflichtabschnitte
+    - [PLATZHALTER] für Verantwortlichen
+
+15. FOOTER:
+    - © 2026 Sicimogullari Kangal (FCI) - Ergün Yildirim
+    - Eingetragener Züchter im VDH
+    - Links: Datenschutz, Impressum, Kontakt (Smooth-Scroll)
+    - Telefon klickbar
+    - VDH + FCI Mini-Logos
+
+================================================================================
+🎯 ERGÜN-STEMPEL CSS (EXAKT)
+================================================================================
+
+.erguen-stamp-wrapper {
+  max-width: 420px;
+  margin: 30px auto;
+  animation: stampFloat 4s ease-in-out infinite;
+}
+
+.erguen-stamp-outer {
+  border: 2px solid var(--gold);
+  border-radius: 12px;
+  padding: 3px;
+  box-shadow: 0 0 50px rgba(201,169,110,0.25), 0 15px 50px rgba(0,0,0,0.6);
+  animation: stampGlow 3s ease-in-out infinite;
+}
+
+.erguen-stamp-inner {
+  border: 3px solid var(--gold);
+  border-radius: 9px;
+  padding: 25px 30px;
+  text-align: center;
+  background: rgba(10,10,10,0.95);
+  background-image: 
+    radial-gradient(ellipse at 30% 20%, rgba(201,169,110,0.06) 0%, transparent 60%),
+    radial-gradient(ellipse at 70% 80%, rgba(201,169,110,0.04) 0%, transparent 60%);
+}
+
+.erguen-stamp-photo {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  border: 3px solid var(--gold);
+  margin: 0 auto 15px;
+  overflow: hidden;
+  box-shadow: 0 0 30px rgba(201,169,110,0.35);
+}
+
+.erguen-stamp-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.erguen-stamp-name {
+  font-family: 'Cinzel', serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--gold-bright);
+  letter-spacing: 3px;
+  margin-bottom: 2px;
+}
+
+.erguen-stamp-subtitle {
+  font-size: 13px;
+  color: var(--gold-light);
+  font-style: italic;
+  margin-bottom: 12px;
+}
+
+.erguen-stamp-years {
+  font-family: 'Cinzel', serif;
+  font-size: 32px;
+  font-weight: 900;
+  background: linear-gradient(135deg, #c9a96e 0%, #e8c547 30%, #f0d060 50%, #e8c547 70%, #c9a96e 100%);
+  background-size: 300% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: goldenShimmer 3s linear infinite;
+  margin: 5px 0;
+}
+
+.erguen-stamp-experience {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 12px 0;
+}
+
+.erguen-stamp-experience span {
+  font-size: 12px;
+  color: var(--text-light);
+  letter-spacing: 1px;
+}
+
+.erguen-stamp-experience .emoji {
+  margin-right: 6px;
+}
+
+.erguen-stamp-footer {
+  font-size: 9px;
+  color: var(--gold);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-top: 10px;
+  opacity: 0.9;
+}
+
+@keyframes stampFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+@keyframes stampGlow {
+  0%, 100% { box-shadow: 0 0 30px rgba(201,169,110,0.2), 0 15px 50px rgba(0,0,0,0.6); }
+  50% { box-shadow: 0 0 60px rgba(212,175,55,0.4), 0 15px 60px rgba(0,0,0,0.7); }
+}
+
+================================================================================
+🏅 HERO-LOGOS (VDH + FCI)
+================================================================================
+
+.hero-logos {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 25px;
+  margin: 20px 0;
+}
+
+.hero-logo {
+  max-height: 80px;
+  max-width: 140px;
+  object-fit: contain;
+  filter: drop-shadow(0 0 8px rgba(201,169,110,0.4));
+  transition: all 0.3s ease;
+}
+
+.hero-logo:hover {
+  transform: scale(1.05);
+  filter: drop-shadow(0 0 18px rgba(201,169,110,0.7));
+}
+
+================================================================================
+⚡ ANIMATIONEN
+================================================================================
+
+@keyframes slowZoom { 0%{transform:scale(1)} 100%{transform:scale(1.08)} }
+@keyframes pulseGold { 0%,100%{box-shadow:0 0 20px rgba(201,169,110,0.4)} 50%{box-shadow:0 0 80px rgba(212,175,55,0.8)} }
+@keyframes fadeInUp { from{opacity:0;transform:translateY(60px)} to{opacity:1;transform:translateY(0)} }
+@keyframes goldenShimmer { 0%{background-position:-300% center} 100%{background-position:300% center} }
+@keyframes stampFloat { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-5px)} }
+@keyframes stampGlow { 0%,100%{box-shadow:0 0 30px rgba(201,169,110,0.2),0 15px 50px rgba(0,0,0,0.6)} 50%{box-shadow:0 0 60px rgba(212,175,55,0.4),0 15px 60px rgba(0,0,0,0.7)} }
+@keyframes countUp { from{opacity:0;transform:scale(0.5)} to{opacity:1;transform:scale(1)} }
+
+.gold-text-shimmer {
+  background: linear-gradient(90deg, #c9a96e, #e8c547, #f0d060, #e8c547, #c9a96e);
+  background-size: 300% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: goldenShimmer 4s linear infinite;
+}
+
+================================================================================
+📱 RESPONSIVE BREAKPOINTS
+================================================================================
+
+Mobile (<480px):
+- VDH/FCI-Logos: max-height 50px
+- Ergün-Stempel: max-width 300px, Foto 80px, Name 18px, Jahre 24px
+- Trust-Badges: 60px, 2-reihig
+- Hero-Titel: kleiner
+
+Tablet (480-768px):
+- Ergün-Stempel: max-width 360px
+- Logos: max-height 65px
+
+Desktop (>768px):
+- Alle Default-Werte
+
+================================================================================
+✅ OUTPUT-ANFORDERUNGEN
+================================================================================
+
+- EINE index.html
+- DOCTYPE, lang="de"
+- Meta-Tags (viewport, description, theme-color #0a0a0a)
+- Google Fonts per <link>
+- ALLES CSS in <style>
+- ALLES JS in <script> am Ende
+- Intersection Observer für Scroll-Animationen
+- Lazy Loading (loading="lazy") auf allen <img>
+- prefers-reduced-motion Media Query
+- ALLE [PLATZHALTER] mit HTML-Kommentaren markiert:
+  <!-- TELEFONNUMMER ERSETZEN -->
+  <!-- E-MAIL ERSETZEN -->
+  <!-- IMPRESSUM: ECHTE DATEN EINTRAGEN -->
+  <!-- DATENSCHUTZ: PRÜFEN UND ANPASSEN -->
+  <!-- KUNDEN_LOGIN: PRODUKTIONSDATEN ÄNDERN -->
+
+================================================================================
+🚀 JETZT BAUEN
+================================================================================
+
+Erstelle die KOMPLETTE index.html mit allen 15 Sektionen.
+Die Hero-Sektion muss EPISCH sein – Berge, Kangal, VDH-Logo, FCI-Logo, der große Ergün-Stempel mit seinem echten Foto und "10+ JAHRE".
+Jede Sektion ein visuelles Meisterwerk.
+KEINE GESICHTER IN HINTERGRÜNDEN.

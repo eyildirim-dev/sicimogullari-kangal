@@ -1,0 +1,264 @@
+TASK: Build a single-file HTML WebApp (index.html) for the Kangal dog breeder "Sicimogullari Kangal (FCI)" by Ergün Yildirim. NO frameworks. Pure HTML5, CSS3, Vanilla JS ES6+. German language. Single-page, multi-section, smooth-scroll.
+
+================================================================================
+KRITISCHE DESIGN-REGELN (UNBEDINGT EINHALTEN)
+================================================================================
+
+1. Ergüns PROFILFOTO NIE als Hintergrundbild. Nur als eigenes Profilkarten-Element.
+2. HINTERGRÜNDE: NUR Landschaften, Berge, Kangal-Hunde. KEINE MENSCHLICHEN GESICHTER.
+3. HERO: EPISCH – anatolische Berge + Kangal, goldene Stunde, filmreif.
+4. TELEFONNUMMER: Prominent sichtbar als klickbarer tel:-Link an MEHREREN Stellen.
+5. VDH-SIEGEL + ERGÜN-STEMPEL auf der Startseite prominent.
+
+================================================================================
+DESIGN SYSTEM (CSS VARIABLES)
+================================================================================
+
+:root {
+  --bg-deep: #0a0a0a;
+  --bg-section: #0d0d0d;
+  --gold: #c9a96e;
+  --gold-light: #d4af37;
+  --gold-glow: #b8943a;
+  --gold-bright: #e8c547;
+  --text-light: #e8e8e8;
+  --text-muted: #a0a0a0;
+  --font-display: 'Cinzel', serif;
+  --font-body: 'Inter', sans-serif;
+  --glass: rgba(10, 10, 10, 0.75);
+  --transition: all 0.5s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+Google Fonts: Inter (300,400,600,700) + Cinzel (400,600,700,900)
+
+================================================================================
+INHALTE (WÖRTLICH DEUTSCH)
+================================================================================
+
+Züchter: Ergün Yildirim
+Zuchtstätte: Sicimogullari Kangal (FCI)
+Standort: Waghäusel-Kirrlach, Baden-Württemberg
+VDH: Eingetragener Züchter im VDH für "Anatolischer Hirtenhund"
+
+Willkommenstext:
+"Herzlich Willkommen – ich freue mich über Ihr Interesse an dieser faszinierenden Hunderasse!"
+"Als verantwortungsbewusster Züchter lege ich Wert auf eine artgerechte und liebevolle Haltung."
+"Von der Beratung bis hin zur Tiervermittlung stehe ich Ihnen gerne zur Verfügung."
+"– Ihr Ergün Yildirim"
+
+Wurfplanung:
+"Wir befinden uns kurz vor der nächsten Wurfplanung."
+"Jetzt informieren & Kontakt aufnehmen"
+
+Über Ergün:
+- Kangal seit Kindheit absolute Leidenschaft
+- Wohnt mit Familie und Kangals in Waghäusel-Kirrlach
+- Kangal-Eigenschaften: Charme, Beschützer-Talent, Sanftheit, ruhendes Wesen, Anhänglichkeit, Empathiefähigkeit, Anpassungsfähigkeit, Verträglichkeit
+- Täglich Spaziergänge, reichlich Platz, viel Liebe
+- Artgerechte Ernährung, geimpft, entwurmt, tierärztlich untersucht
+- Nimmt an Veranstaltungen teil, hat Auszeichnungen
+- Einer von wenigen VDH-eingetragenen Züchtern für Anatolischen Hirtenhund in Deutschland
+
+================================================================================
+14 SEKTIONEN-STRUKTUR
+================================================================================
+
+0. STICKY HEADER (Glassmorphism, Logo, Nav, Telefon-Icon mobil)
+
+1. HERO (EPISCH - 100vh):
+   - Hintergrund: Anatolische Berge + Kangal, goldene Stunde, CSS slow-zoom
+   - Gold-Partikel schwebend (CSS-only)
+   - "Sicimogullari Kangal" riesig in Gold-Gradient
+   - Subtitle: "Anatolischer Hirtenhund · VDH · Waghäusel-Kirrlach"
+   - VDH-SIEGEL (120px, rund, Gold-Doppelrand, animiert)
+   - SIEGEL-LEISTE (6 runde Siegel: FCI, Original Rasse, Herdenschutz, Deutschland, Gesundheit, 10+ Jahre)
+   - ERGÜN-STEMPEL: Rechteck mit Gold-Rahmen, Foto (90px rund), "ERGÜN YILDIRIM", "Züchter aus Leidenschaft", "10+ JAHRE" in Gold-Shimmer, "VDH · FCI · Original Anatolischer Hirtenhund"
+   - CTA-Button "Zur Wurfplanung ↓" mit Gold-Pulse
+   - Telefonnummer klickbar
+
+2. WILLKOMMEN:
+   - Großer Gold-Text "Herzlich Willkommen"
+   - Animierte Text-Enthüllung des Willkommenstexts
+   - Gold-Trennlinie
+
+3. ÜBER ERGÜN YILDIRIM (Profilkarte):
+   - Zweispaltig: Links Profilfoto (200px, rund, 3-fach Gold-Rahmen) mit Nameplate
+   - Rechts: Geschichte, Kangal-Eigenschaften als animierte Liste mit Gold-Icons
+   - Foto von Ergün mit Hunden darunter (Querformat, Gold-Rahmen)
+   - PROFILFOTO NUR HIER, NICHT IM HINTERGRUND
+
+4. MEINE HUNDE (Galerie):
+   - CSS Grid (3 Desktop, 2 Tablet, 1 Mobile)
+   - Bildkarten mit Gold-Rahmen bei Hover, Scale-Effekt
+   - Lightbox bei Klick
+   - Jedes Bild: HTML-Kommentar zur Ersetzung
+
+5. RASSESTANDARD:
+   - Stolze Kangal-Silhouette
+   - Rassestandard-Text mit Gold-Akzenten
+
+6. ZUCHTZIELE:
+   - Animierte Wertekarten mit Gold-Icons
+   - Vision-Text
+
+7. WELPENAUFZUCHT:
+   - Warme Sektion, goldene Töne
+   - Mutterhündin-mit-Welpen-Bild
+
+8. WURFPLANUNG (Highlight-CTA):
+   - Große Gold-umrandete Ankündigungskarte
+   - Pulsierende Box-Shadow-Animation
+   - Button "Jetzt informieren & Kontakt aufnehmen"
+
+9. KANGAL-TEST ("Bist du bereit für einen Kangal?"):
+   - 5 Fragen, Step-by-Step, Fortschrittsbalken (5 Segmente)
+   - Glassmorphism-Container, 800px max-width
+   - FRAGE 1: Platz & Umgebung (4 Optionen, Punkte 10/5/0/-5)
+   - FRAGE 2: Hundeerfahrung (4 Optionen, Punkte 10/5/0/-5)
+   - FRAGE 3: Zeit & Bewegung (4 Optionen, Punkte 10/5/0/-5)
+   - FRAGE 4: Familie & Soziales (4 Optionen, Punkte 10/5/0/-5)
+   - FRAGE 5: Verantwortung & Charakter (4 Optionen, Punkte 10/5/0/-5)
+   - ERGEBNIS 25-50 Punkte: "DU BIST BEREIT!" + mailto-Link mit vorausgefüllter E-Mail
+   - ERGEBNIS 10-24 Punkte: "NOCH NICHT GANZ" + Beratungs-Mail-Link
+   - ERGEBNIS <10 Punkte: "NICHT EMPFOHLEN" + Link zu Rassestandard
+   - Count-Up-Animation der Punkte
+   - mailto-Links mit %PUNKTE% dynamisch
+
+10. AUSZEICHNUNGEN & ZERTIFIKATE:
+    - 3D-Flip-Karten für Zertifikate
+    - VDH-Badge, Auszeichnungs-Timeline
+
+11. KUNDENBEREICH:
+    - Login-Formular (client-side)
+    - Demo: user="kunde" pass="kangal2026"
+    - Nach Login: geschützte Welpen-Updates, Foto-Bereich, Downloads
+    - Logout-Button
+
+12. KONTAKT:
+    - Kontaktformular (Name, E-Mail, Telefon, Nachricht)
+    - Standort Waghäusel-Kirrlach
+    - E-Mail + Telefon prominent
+    - WhatsApp-Floating-Button (grün, fixed, Puls-Animation)
+
+13. IMPRESSUM (vollständig Deutsch):
+    - "Impressum" – Angaben gemäß § 5 TMG
+    - Ergün Yildirim, Sicimogullari Kangal (FCI)
+    - Adresse, Telefon, E-Mail als [PLATZHALTER]
+    - VDH-Züchter-Nummer als [PLATZHALTER]
+    - HTML-Kommentar: <!-- IMPRESSUM: Echte Daten eintragen -->
+    - "↑ Zurück nach oben"-Link
+
+14. DATENSCHUTZERKLÄRUNG (vollständig Deutsch):
+    - "Datenschutzerklärung"
+    - Alle DSGVO-Pflichtabschnitte:
+      * Verantwortliche Stelle [PLATZHALTER]
+      * Erhebung personenbezogener Daten
+      * Kontaktformular, Kundenbereich
+      * Cookies & LocalStorage
+      * Rechte (Auskunft, Berichtigung, Löschung)
+      * Änderungsvorbehalt
+    - HTML-Kommentar: <!-- DATENSCHUTZ: Prüfen + anpassen -->
+    - "↑ Zurück nach oben"-Link
+
+15. FOOTER:
+    - "© 2026 Sicimogullari Kangal (FCI) - Ergün Yildirim"
+    - "Eingetragener Züchter im VDH"
+    - Links: Datenschutz, Impressum, Kontakt (Smooth-Scroll)
+    - Telefonnummer klickbar
+    - "Designed with ❤️"
+
+================================================================================
+ANIMATIONEN (CSS)
+================================================================================
+
+@keyframes slowZoom { 0%{transform:scale(1)} 100%{transform:scale(1.08)} }
+@keyframes pulseGold { 0%,100%{box-shadow:0 0 20px rgba(201,169,110,0.4)} 50%{box-shadow:0 0 80px rgba(212,175,55,0.8)} }
+@keyframes fadeInUp { from{opacity:0;transform:translateY(60px)} to{opacity:1;transform:translateY(0)} }
+@keyframes goldenShimmer { 0%{background-position:-200% center} 100%{background-position:200% center} }
+@keyframes sealFloat { 0%,100%{transform:rotate(0)} 25%{transform:rotate(2deg)} 75%{transform:rotate(-2deg)} }
+@keyframes stampFloat { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-4px)} }
+@keyframes countUp { from{opacity:0;transform:scale(0.5)} to{opacity:1;transform:scale(1)} }
+
+.gold-text-shimmer { background:linear-gradient(90deg,#c9a96e,#e8c547,#c9a96e); background-size:200% auto; -webkit-background-clip:text; -webkit-text-fill-color:transparent; animation:goldenShimmer 3s linear infinite; }
+.animate-on-scroll { opacity:0; transform:translateY(40px); }
+.animate-on-scroll.visible { animation:fadeInUp 0.8s forwards; }
+
+================================================================================
+VDH-SIEGEL + ERGÜN-STEMPEL CSS (IN HERO)
+================================================================================
+
+.vdh-seal { width:120px; height:120px; border-radius:50%; border:3px solid var(--gold); box-shadow:0 0 30px rgba(201,169,110,0.3),inset 0 0 30px rgba(201,169,110,0.1); background:radial-gradient(circle,rgba(201,169,110,0.1) 0%,rgba(10,10,10,0.9) 70%); display:flex; align-items:center; justify-content:center; animation:sealFloat 6s ease-in-out infinite; }
+.vdh-seal::before { content:''; position:absolute; inset:-6px; border-radius:50%; border:1px solid rgba(201,169,110,0.4); }
+
+.trust-badge { width:70px; height:70px; border-radius:50%; border:2px solid var(--gold); background:rgba(10,10,10,0.8); display:flex; flex-direction:column; align-items:center; justify-content:center; transition:all 0.3s; }
+.trust-badge:hover { transform:translateY(-5px); box-shadow:0 10px 30px rgba(201,169,110,0.4); border-color:var(--gold-bright); }
+.badge-highlight { animation:pulseGold 2.5s infinite; }
+
+.erguen-stamp { max-width:380px; margin:0 auto; background:rgba(10,10,10,0.9); border:2px solid var(--gold); border-radius:12px; padding:4px; animation:stampFloat 4s ease-in-out infinite; box-shadow:0 0 40px rgba(201,169,110,0.2),0 20px 60px rgba(0,0,0,0.5); }
+.erguen-stamp-inner { border:3px solid var(--gold); border-radius:8px; padding:25px 30px; text-align:center; }
+.erguen-stamp-photo { width:90px; height:90px; border-radius:50%; border:3px solid var(--gold); margin:0 auto 15px; overflow:hidden; box-shadow:0 0 20px rgba(201,169,110,0.3); }
+.erguen-stamp-name { font-family:'Cinzel',serif; font-size:20px; font-weight:700; color:var(--gold-bright); letter-spacing:2px; }
+.erguen-stamp-years { font-family:'Cinzel',serif; font-size:28px; font-weight:900; background:linear-gradient(135deg,#c9a96e,#e8c547,#c9a96e); -webkit-background-clip:text; -webkit-text-fill-color:transparent; margin:8px 0; }
+
+================================================================================
+KANGAL-TEST JAVASCRIPT-LOGIK
+================================================================================
+
+```javascript
+const questions = [
+  {
+    q: "Wie sieht dein Zuhause aus?",
+    options: [
+      { text: "🏠 Haus mit großem, sicher eingezäuntem Garten", points: 10 },
+      { text: "🏡 Haus mit kleinem Garten", points: 5 },
+      { text: "🏢 Wohnung mit Balkon", points: 0 },
+      { text: "🏢 Wohnung ohne Balkon", points: -5 }
+    ]
+  },
+  {
+    q: "Hast du Erfahrung mit großen, eigenständigen Hunden?",
+    options: [
+      { text: "🏆 Ja, ich hatte schon große Herdenschutzhunde", points: 10 },
+      { text: "🐕 Ja, große Hunde wie Schäferhund, Labrador", points: 5 },
+      { text: "🐶 Ja, aber nur kleine Hunde", points: 0 },
+      { text: "❌ Nein, das wäre mein erster Hund", points: -5 }
+    ]
+  },
+  {
+    q: "Wie viel Zeit kannst du täglich für Bewegung aufbringen?",
+    options: [
+      { text: "⏰ 2+ Stunden täglich, ich bin viel draußen", points: 10 },
+      { text: "🚶 1-2 Stunden Spaziergang + Gartenzeit", points: 5 },
+      { text: "🕐 30-60 Minuten, mehr schaffe ich nicht", points: 0 },
+      { text: "❓ Unregelmäßig, je nach Zeit", points: -5 }
+    ]
+  },
+  {
+    q: "Lebst du mit Familie oder anderen Tieren zusammen?",
+    options: [
+      { text: "👨‍👩‍👧 Ja, Familie, Kangal wird integriert", points: 10 },
+      { text: "👤 Alleinstehend, aber viel Besuch", points: 5 },
+      { text: "🐈 Habe andere Haustiere (Katze etc.)", points: 0 },
+      { text: "👤 Lebe allein, kaum Sozialkontakte", points: -5 }
+    ]
+  },
+  {
+    q: "Bist du bereit für einen eigenständigen Schutzhund?",
+    options: [
+      { text: "🛡️ Ja, ich respektiere den Kangal und passe mich an", points: 10 },
+      { text: "✅ Ja, lernbereit mit Unterstützung", points: 5 },
+      { text: "🤔 Erwarte normalen Familienhund, gebe mir Mühe", points: 0 },
+      { text: "⚠️ Will einen Wachhund, der gehorcht", points: -5 }
+    ]
+  }
+];
+
+let currentQ = 0, totalScore = 0;
+
+function showQuestion(i) { /* DOM-Update für Frage + Fortschrittsbalken */ }
+function selectAnswer(points) { totalScore += points; currentQ++; if(currentQ<5) showQuestion(currentQ); else showResult(); }
+function showResult() { /* 3 Kategorien: >=25 => mailto, >=10 => Beratung, <10 => Rassestandard-Link */ }
+function resetTest() { currentQ=0; totalScore=0; showQuestion(0); }
+
+// mailto-Links dynamisch mit Score:
+// >=25: mailto:[EMAIL]?subject=Kangal-Anfrage:%20Test%20bestanden%20(SCORE%20Punkte)&body=...
+// >=10: mailto:[EMAIL]?subject=Beratungsgespräch%20Kangal%20(SCORE%20Punkte)&body=...

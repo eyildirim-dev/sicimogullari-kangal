@@ -1,0 +1,125 @@
+TASK: Build a single-file HTML WebApp (index.html) for a Kangal dog breeder. 
+NO frameworks. Pure HTML5, CSS3, Vanilla JS ES6+. 
+German language. Single-page, multi-section, smooth-scroll.
+
+=== TECHNICAL ARCHITECTURE ===
+
+1. CSS Custom Properties on :root for the design system
+2. CSS-only parallax via perspective + translateZ layers
+3. CSS @keyframes for continuous background motion (Ken Burns, slow zoom 25s infinite alternate ease-in-out)
+4. Intersection Observer for scroll-triggered fade-in-up animations
+5. Glassmorphism navigation (backdrop-filter: blur(20px))
+6. CSS-only floating gold particles in hero (multiple box-shadows animated)
+7. Responsive: mobile-first with 3 breakpoints (480px, 768px, 1024px)
+8. prefers-reduced-motion media query for accessibility
+9. Smooth scroll-behavior: smooth on html
+10. Lazy loading: loading="lazy" on all img tags
+
+=== DESIGN SYSTEM (CSS VARIABLES) ===
+
+--bg-deep: #0a0a0a;
+--bg-section: #111111;
+--gold: #c9a96e;
+--gold-light: #d4af37;
+--gold-glow: #b8943a;
+--text-light: #e0e0e0;
+--text-muted: #a0a0a0;
+--font-heading: 'Outfit', sans-serif;
+--font-body: 'Inter', sans-serif;
+--transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+--glass-bg: rgba(10, 10, 10, 0.7);
+
+=== CONTENT (FROM BREEDER) ===
+
+Breeder: Ergün Yildirim
+Kennel: Sicimogullari Kangal (FCI)
+Location: Waghäusel-Kirrlach, Baden-Württemberg, Germany
+VDH registered: Yes, "Anatolischer Hirtenhund" breed
+
+Key text blocks (use verbatim in HTML):
+- "Herzlich Willkommen – ich freue mich über Ihr Interesse an dieser faszinierenden Hunderasse!"
+- "Als verantwortungsbewusster Züchter lege ich Wert auf eine artgerechte und liebevolle Haltung."
+- "Von der Beratung bis hin zur Tiervermittlung stehe ich Ihnen gerne zur Verfügung."
+- "Sie können mich hier kontaktieren. – Ihr Ergün Yildirim"
+- "Wir befinden uns kurz vor der nächsten Wurfplanung. Klicken Sie hier für mehr Informationen."
+
+Ergün's story: Kangal is his passion since childhood. Lives with family and dogs. Values: protection instinct, gentleness, calm nature, loyalty, empathy, adaptability. Daily walks, lots of space, love. Proper nutrition, vaccinated, dewormed, vet-checked. Participates in events, won awards. One of few VDH-registered breeders for this breed in Germany.
+
+=== SECTION STRUCTURE (11 sections, each min-height: 100vh) ===
+
+0. STICKY HEADER (fixed, glassmorphism, logo left, nav links right, hamburger on mobile)
+1. HERO: Full-viewport. Background: massive Kangal dog in anatolian mountains at sunset. CSS slow zoom. Gold floating particles. Headline "Sicimogullari Kangal (FCI)" in gold, subtitle, CTA button "Zur Wurfplanung ↓" with gold gradient + glow. Profile photo placeholder (round, gold border, 150px, comment <!-- PROFILFOTO: replace src -->)
+2. ÜBER MICH: Background: warm Kangal-family image. Ergün's story text. Bullet list of Kangal traits with gold SVG icons (shield, heart, eye, etc. – use inline SVG or unicode). Profile photo again, larger.
+3. RASSESTANDARD: Background: proud Kangal standing. Text about breed standard. Gold divider line.
+4. MEINE HUNDE: Background: pack of Kangals in landscape. Horizontal scroll gallery or CSS grid (3 columns desktop, 1 mobile). Images from Unsplash: kangal dogs. Hover: scale(1.05) + gold border glow.
+5. ZUCHTZIELE: Background: Kangal puppy close-up. Vision text. Gold-bordered quote block.
+6. WELPENAUFZUCHT: Background: mother dog with puppies. Text about how puppies are raised.
+7. WURFPLANUNG (Highlight section): Background: golden sunrise over mountains (hope/new life). Large gold- pulsating CTA card. Text: "Wir befinden uns kurz vor der nächsten Wurfplanung." Button "Jetzt informieren & Kontakt aufnehmen" with intense gold glow animation (box-shadow pulse 2s infinite). This section must grab maximum attention.
+8. AUSZEICHNUNGEN & VDH: Background: abstract mountain silhouette. Text about VDH membership and awards. Gold emblem/badge icon.
+9. KONTAKT: Background: calm Kangal face close-up, looking at viewer. Contact form (name, email, message – placeholder, no backend). Phone, email, location display. Text: "Von der Beratung bis zur Tiervermittlung stehe ich Ihnen gerne zur Verfügung."
+10. FOOTER: Dark background. VDH text. Copyright "© 2026 Sicimogullari Kangal (FCI) - Ergün Yildirim". Links: Datenschutzerklärung, Impressum, Kontakt. "designed with ❤️" note.
+
+=== IMAGE SOURCES ===
+
+Use direct Unsplash URLs for ALL background images. Search terms:
+- Hero: "kangal dog mountain sunset" → https://images.unsplash.com/photo-... (find majestic anatolian shepherd in mountains)
+- Section 2: "kangal dog family warm" → warm dog-human bonding
+- Section 3: "anatolian shepherd standing proud" → proud stance
+- Section 4: "kangal dogs pack" → multiple dogs
+- Section 5: "kangal puppy" → cute puppy
+- Section 6: "mother dog puppies nursing" → nursing mom
+- Section 7: "anatolian mountains sunrise golden" → golden sunrise
+- Section 9: "kangal dog face close-up" → soulful eyes
+Use specific direct image URLs from Unsplash (with w=1920&q=80 parameters), not the API. 
+IMPORTANT: Use images from https://images.unsplash.com/ that you KNOW exist and show anatolian shepherd dogs / kangal dogs / turkish mountains.
+
+=== CSS ANIMATIONS SPECS ===
+
+@keyframes slowZoom {
+  0% { transform: scale(1); }
+  100% { transform: scale(1.1); }
+}
+
+@keyframes floatParticles {
+  0% { transform: translateY(0) translateX(0); opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { transform: translateY(-100vh) translateX(50px); opacity: 0; }
+}
+
+@keyframes pulseGold {
+  0% { box-shadow: 0 0 20px var(--gold-glow); }
+  50% { box-shadow: 0 0 60px var(--gold-light), 0 0 100px var(--gold-glow); }
+  100% { box-shadow: 0 0 20px var(--gold-glow); }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-on-scroll { opacity: 0; transform: translateY(40px); }
+.animate-on-scroll.visible { animation: fadeInUp 0.8s forwards; }
+
+=== MOBILE REQUIREMENTS ===
+
+- Hamburger menu button (3 gold lines → X animation on toggle)
+- Full-screen overlay mobile menu with gold links
+- Reduced motion: @media (prefers-reduced-motion: reduce) → disable all animations
+- Touch targets minimum 44px
+- Font sizes scale down proportionally
+- Single column layout on <768px
+
+=== OUTPUT REQUIREMENTS ===
+
+- ONE SINGLE index.html file
+- All CSS in <style> tag in <head>
+- All JS at end of <body> in <script> tag
+- Google Fonts: Inter (400,600,700) + Outfit (300,500,700) via <link>
+- Every section commented clearly in HTML
+- Profile photo placeholder clearly marked with HTML comment
+- Test the page mentally: all images load, all animations work, responsive
+- NO external dependencies except Google Fonts and Unsplash images
+- Page must render beautifully immediately when opened in Chrome/Firefox/Safari
+
+Build this page NOW. Make it breathtaking.

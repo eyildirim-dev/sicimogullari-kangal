@@ -1,0 +1,20 @@
+uploads = []
+generated = []
+
+[[outputs]]
+id = "Kh3lL35XjEac4VmpJIHMb"
+uri = "file://artifacts/kangal-website/public/images/kangal_1.jpg"
+type = "image"
+title = "Anatolian Shepherd dog, Kangal, majestic standing outside"
+
+[[outputs]]
+id = "O_1lEMPClvyO8wRn2s66f"
+uri = "file://artifacts/kangal-website/public/images/kangal_2.jpg"
+type = "image"
+title = "Anatolian Shepherd dog, Kangal, majestic standing outside"
+
+[[outputs]]
+id = "zBIxp3glRVNgy1Rd1BwaB"
+uri = "file://artifacts/kangal-website/public/images/kangal_3.jpg"
+type = "image"
+title = "Anatolian Shepherd dog, Kangal, majestic standing outside"

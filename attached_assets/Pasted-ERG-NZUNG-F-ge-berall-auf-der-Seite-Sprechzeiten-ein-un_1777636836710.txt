@@ -1,0 +1,124 @@
+ERGÄNZUNG: Füge überall auf der Seite Sprechzeiten ein und stelle sicher, dass die E-Mail IMMER zuerst sichtbar ist, bevor die Telefonnummer erscheint.
+
+=== KONTAKT-HIERARCHIE (WICHTIG!) ===
+
+Überall wo Kontaktdaten erscheinen, MUSS diese Reihenfolge eingehalten werden:
+1. ZUERST: E-Mail-Adresse (groß, prominent)
+2. DANN: Sprechzeiten
+3. ZULETZT: Telefonnummer (kleiner, mit Hinweis "nur zu den Sprechzeiten")
+
+=== SPRECHZEITEN ===
+
+Montag – Freitag: 18:00 – 20:00 Uhr
+Samstag: 10:00 – 14:00 Uhr
+Sonntag: Keine telefonische Beratung
+
+Textbaustein:
+"📞 Telefonische Beratung nur zu den Sprechzeiten:
+Mo–Fr: 18–20 Uhr | Sa: 10–14 Uhr
+Außerhalb der Sprechzeiten bitte ich um Kontakt per E-Mail."
+
+=== EINZUFÜGEN AN DIESEN STELLEN ===
+
+STELLE 1: HERO-SEKTION (unter dem CTA-Button)
+┌─────────────────────────────────────────┐
+│  ✉️ E-Mail: [E-MAIL]  (GROSS, GOLD)     │
+│                                         │
+│  📞 Sprechzeiten:                       │
+│  Mo–Fr 18–20 Uhr · Sa 10–14 Uhr        │
+│  Telefon: [TELEFONNUMMER]              │
+│  (nur zu den Sprechzeiten)              │
+└─────────────────────────────────────────┘
+
+STELLE 2: STICKY HEADER (rechts, nur E-Mail-Icon ✉️ mit mailto-Link)
+
+STELLE 3: KONTAKT-SEKTION (Sektion 12)
+┌─────────────────────────────────────────┐
+│  ✉️ Schreiben Sie mir eine E-Mail:      │
+│  [E-MAIL]  (RIESIG, GOLD, klickbar)     │
+│                                         │
+│  Ich antworte innerhalb von 24 Stunden. │
+│  ───────────────────────────────        │
+│  📞 Telefonische Beratung:              │
+│  Mo–Fr: 18:00 – 20:00 Uhr              │
+│  Sa:    10:00 – 14:00 Uhr              │
+│  So:    Keine Beratung                  │
+│                                         │
+│  Telefon: [TELEFONNUMMER]              │
+│  (bitte nur zu den Sprechzeiten)        │
+│  ───────────────────────────────        │
+│  [Kontaktformular darunter]             │
+└─────────────────────────────────────────┘
+
+STELLE 4: FOOTER
+┌─────────────────────────────────────────┐
+│  ✉️ [E-MAIL]                            │
+│  📞 [TELEFONNUMMER]                     │
+│  Sprechzeiten: Mo–Fr 18–20, Sa 10–14   │
+└─────────────────────────────────────────┘
+
+STELLE 5: IMPRESSUM
+- E-Mail zuerst, dann Telefon mit Sprechzeiten-Hinweis
+
+STELLE 6: KANGAL-TEST (bei Ergebnis "DU BIST BEREIT")
+- Nach dem mailto-Button: kleiner Hinweis mit Sprechzeiten
+
+STELLE 7: WHATSAPP-BUTTON (am Rand)
+- Text beim Hover: "Erst E-Mail, dann Anruf zu den Sprechzeiten"
+
+=== DESIGN DER SPRECHZEITEN-BOX ===
+
+.sprechzeiten-box {
+  background: rgba(10, 10, 10, 0.8);
+  border: 1px solid var(--gold);
+  border-left: 3px solid var(--gold-bright);
+  border-radius: 8px;
+  padding: 16px 20px;
+  max-width: 400px;
+  margin: 15px auto;
+  text-align: left;
+}
+
+.sprechzeiten-email {
+  font-size: 18px;
+  color: var(--gold-bright);
+  font-weight: 700;
+  display: block;
+  margin-bottom: 10px;
+}
+
+.sprechzeiten-zeiten {
+  font-size: 13px;
+  color: var(--text-light);
+  line-height: 1.6;
+}
+
+.sprechzeiten-telefon {
+  font-size: 14px;
+  color: var(--gold);
+  margin-top: 8px;
+}
+
+.sprechzeiten-hinweis {
+  font-size: 11px;
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+=== MOBILE-ANPASSUNG ===
+
+- Sprechzeiten-Box: max-width 100%
+- E-Mail: 16px (statt 18px)
+- Zeiten-Text: 12px
+
+=== PLATZHALTER ERSETZEN ===
+
+- [E-MAIL] → Echte E-Mail-Adresse von Ergün
+- [TELEFONNUMMER] → Echte Telefonnummer
+
+=== KONTROLLE NACH EINBAU ===
+
+- Auf JEDER Seite ist die E-Mail VOR der Telefonnummer sichtbar
+- Sprechzeiten sind überall konsistent
+- Keine Telefonnummer ohne Sprechzeiten-Hinweis
+- Keine Sprechzeiten ohne E-Mail darüber

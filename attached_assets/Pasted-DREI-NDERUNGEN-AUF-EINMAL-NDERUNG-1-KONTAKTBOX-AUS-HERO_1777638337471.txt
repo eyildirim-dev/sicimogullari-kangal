@@ -1,0 +1,81 @@
+DREI ÄNDERUNGEN AUF EINMAL:
+
+=== ÄNDERUNG 1: KONTAKTBOX AUS HERO ENTFERNEN ===
+
+Die komplette Kontaktbox (E-Mail, Sprechzeiten, Telefon) verschwindet aus der Hero-Sektion.
+
+AUS HERO ENTFERNEN:
+- "Schreiben Sie mir eine E-Mail"
+- info@siçimogullari-kangal.de
+- "Antwort innerhalb von 24 Stunden"
+- Sprechzeiten (Mo–Fr 18–20, Sa 10–14, So keine)
+- Telefonnummer +49 176 30335002
+- "(nur zu den Sprechzeiten)"
+
+DIESE KONTAKTDATEN NUR NOCH IN:
+- Sektion 12 (Kontakt) – vollständig und prominent
+- Footer – kompakt
+
+=== ÄNDERUNG 2: 10+ → 20+ JAHRE (ALLE STELLEN) ===
+
+Ersetze ÜBERALL:
+"10+ JAHRE" → "20+ JAHRE"
+"10+ Jahre" → "20+ Jahre"
+"10+ Jahren" → "20+ Jahren"
+
+Im Ergün-Stempel:
+- "20+ JAHRE" (Gold-Shimmer)
+- "🐕 20+ Jahre Hundehaltung"
+- "🏆 20+ Jahre Zuchterfahrung"
+- "🤝 20+ Jahre Menschenkenntnis"
+
+Trust-Badge: "20+ Jahre" (pulsierend)
+Stempel-Subtitle: "Seit über zwei Jahrzehnten vertrauen Familien auf meine Erfahrung."
+
+=== ÄNDERUNG 3: KANGAL-TEST-BUTTON IN HERO ===
+
+Direkt UNTER "Zur Wurfplanung ↓" einfügen:
+
+<a href="#kangal-test" class="btn-kangal-test">🧠 Bist du bereit für einen Kangal? → Zum Test</a>
+
+CSS:
+.btn-kangal-test {
+  display: inline-block;
+  margin-top: 14px;
+  padding: 12px 30px;
+  border: 2px solid var(--gold);
+  border-radius: 50px;
+  background: transparent;
+  color: white;
+  font-size: 15px;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+.btn-kangal-test:hover {
+  background: rgba(201,169,110,0.12);
+  border-color: var(--gold-bright);
+  color: var(--gold-bright);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(201,169,110,0.2);
+}
+
+=== HERO-AUFBAU FINAL (VON OBEN NACH UNTEN) ===
+
+1. Titel "Siçimogullari Kangal" (Gold-Shimmer)
+2. Subtitle
+3. VDH + FCI Logos
+4. Ergün-Stempel (20+ JAHRE)
+5. Zitate-Datenbank (30 Zitate, rotierend)
+6. Button "Zur Wurfplanung ↓" (Gold-Pulse)
+7. Button "🧠 Bist du bereit für einen Kangal? → Zum Test" (NEU)
+8. KEINE Kontaktdaten, KEIN Fenster
+
+=== KONTAKTDATEN NUR IN ===
+
+SEKTION 12 (KONTAKT):
+✉️ info@siçimogullari-kangal.de (GROSS)
+📞 Mo–Fr 18–20 Uhr, Sa 10–14 Uhr
+📞 +49 176 30335002
+
+FOOTER:
+✉️ info@siçimogullari-kangal.de | 📞 +49 176 30335002 | Mo–Fr 18–20, Sa 10–14
